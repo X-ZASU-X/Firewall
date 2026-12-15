@@ -1,0 +1,9 @@
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-10-31 15:58 +05
+Nmap scan report for 203.0.113.1
+Host is up (0.000024s latency).
+
+PORT    STATE         SERVICE
+161/udp open|filtered snmp
+MAC Address: BE:4F:48:F8:4D:72 (Unknown)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds

@@ -1,0 +1,22 @@
+Chain INPUT (policy DROP 22 packets, 1126 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 ACCEPT     0    --  lo     *       0.0.0.0/0            0.0.0.0/0           
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3        1    40 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+4        1    44 ACCEPT     6    --  eth1   *       192.168.10.0/24      0.0.0.0/0            tcp dpt:22 ctstate NEW
+5        0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 8 limit: avg 5/sec burst 5
+6        5   220 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 10/min burst 5 LOG flags 0 level 4 prefix "FW-IN-DROP: "
+
+Chain FORWARD (policy DROP 36 packets, 1584 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+2        8   336 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+3        3   132 ACCEPT     6    --  eth0   eth2    0.0.0.0/0            172.16.20.10         multiport dports 80,443 ctstate NEW
+4        0     0 ACCEPT     6    --  eth1   eth0    192.168.10.0/24      0.0.0.0/0            multiport dports 80,443
+5        0     0 ACCEPT     17   --  eth1   eth0    192.168.10.0/24      0.0.0.0/0            udp dpt:53
+6        1    44 ACCEPT     6    --  eth1   eth2    192.168.10.0/24      172.16.20.10         multiport dports 22,3306
+7        4   176 LOG        0    --  eth2   eth1    0.0.0.0/0            0.0.0.0/0            limit: avg 10/min burst 5 LOG flags 0 level 4 prefix "FW-DMZ-LAN: "
+8        5   220 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 10/min burst 5 LOG flags 0 level 4 prefix "FW-FWD-DROP: "
+
+Chain OUTPUT (policy ACCEPT 1 packets, 44 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         

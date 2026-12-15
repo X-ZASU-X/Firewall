@@ -1,0 +1,7 @@
+Fayl: rules_after.v4
+Standart siyosat: INPUT=DROP, FORWARD=DROP, OUTPUT=ACCEPT
+Qoidalar soni: 14
+------------------------------------------------------------------------------
+Avtomatik tekshiruvlar bo'yicha kamchilik aniqlanmadi.
+------------------------------------------------------------------------------
+Jami: KRITIK=0, YUQORI=0, O'RTA=0, PAST=0  |  Xavfsizlik bali: 100/100

@@ -1,0 +1,54 @@
+Fayl: rules_before.v4
+Standart siyosat: INPUT=ACCEPT, FORWARD=ACCEPT, OUTPUT=ACCEPT
+Qoidalar soni: 17
+------------------------------------------------------------------------------
+[01] KRITIK  FORWARD #4   Maxfiy xizmat internetga ochiq: 3306/MySQL
+     Tavsiya: Portni WAN tomondan yoping; kirishni VPN yoki ichki tarmoq bilan cheklang
+     Asos:    PCI DSS 1.3.1; CIS 12.2
+[02] KRITIK  FORWARD #5   Maxfiy xizmat internetga ochiq: 3389/RDP
+     Tavsiya: Portni WAN tomondan yoping; kirishni VPN yoki ichki tarmoq bilan cheklang
+     Asos:    PCI DSS 1.3.1; CIS 12.2
+[03] KRITIK  FORWARD #7   DMZ dan ichki tarmoqqa (LAN) cheklovsiz kirish ruxsat etilgan
+     Tavsiya: DMZ→LAN trafigini taqiqlang; zarur bo'lsa faqat aniq xost va portga ruxsat bering
+     Asos:    ISO/IEC 27001 A.8.22; CIS 13.4
+[04] KRITIK  FORWARD #8   "Any-any" qoida: barcha trafikka cheklovsiz ruxsat
+     Tavsiya: Qoidani o'chiring, o'rniga aniq manba/manzil/port ko'rsatilgan qoidalar yozing
+     Asos:    PCI DSS 1.2.5; NIST SP 800-41
+[05] YUQORI  Umumiy       INPUT zanjirining standart siyosati ACCEPT ("default allow")
+     Tavsiya: INPUT siyosatini DROP qiling va faqat kerakli trafikka ruxsat bering
+     Asos:    NIST SP 800-41; CIS 4.4/4.5
+[06] YUQORI  Umumiy       FORWARD zanjirining standart siyosati ACCEPT ("default allow")
+     Tavsiya: FORWARD siyosatini DROP qiling va faqat kerakli trafikka ruxsat bering
+     Asos:    NIST SP 800-41; CIS 4.4/4.5
+[07] YUQORI  INPUT #3     Boshqaruv xizmati istalgan manbadan ochiq: 22/SSH
+     Tavsiya: Faqat administrator tarmog'i (masalan, LAN yoki VPN) manzillaridan ruxsat bering
+     Asos:    CIS 12.3; ISO/IEC 27001 A.8.20
+[08] YUQORI  INPUT #5     Shifrlanmagan protokolga istalgan manbadan ruxsat: 23/Telnet
+     Tavsiya: Telnet/FTP/SNMPv2c o'rniga SSH, SFTP, SNMPv3 dan foydalaning; manbani cheklang
+     Asos:    CIS 12.6; PCI DSS 1.2.6
+[09] YUQORI  INPUT #6     Shifrlanmagan protokolga istalgan manbadan ruxsat: 161/SNMP v1/v2c
+     Tavsiya: Telnet/FTP/SNMPv2c o'rniga SSH, SFTP, SNMPv3 dan foydalaning; manbani cheklang
+     Asos:    CIS 12.6; PCI DSS 1.2.6
+[10] O'RTA   FORWARD #6   Ichki tarmoqdan chiquvchi trafik cheklanmagan (egress filtering yo'q)
+     Tavsiya: Chiquvchi trafikni zarur portlar bilan cheklang (80/443, 53 va h.k.)
+     Asos:    NIST SP 800-41; CIS 13.4
+[11] O'RTA   FORWARD #10  Soyalangan (shadowed) qoida — FORWARD #8 sababli hech qachon ishlamaydi
+     Tavsiya: Qoidalar tartibini o'zgartiring yoki keraksizini o'chiring
+     Asos:    NIST SP 800-41
+[12] O'RTA   Umumiy       Hech bir qoida LOG qilmaydi — rad etilgan trafik qayd etilmaydi
+     Tavsiya: Rad etiladigan trafik uchun LOG qoidalarini qo'shing va SIEM ga yuboring
+     Asos:    PCI DSS 10.2; CIS 8.2
+[13] PAST    INPUT #7     Qoida inventarda yo'q tarmoqqa tegishli: 10.0.0.0/8
+     Tavsiya: Biznes asoslanishini tekshiring; asossiz bo'lsa o'chiring
+     Asos:    PCI DSS 1.2.7
+[14] PAST    INPUT #4     Ortiqcha (redundant) qoida — INPUT #3 uni to'liq qamrab oladi
+     Tavsiya: Qoidani o'chirib, qoidalar bazasini soddalashtiring
+     Asos:    PCI DSS 1.2.7
+[15] PAST    FORWARD #9   Ortiqcha (redundant) qoida — FORWARD #2 uni to'liq qamrab oladi
+     Tavsiya: Qoidani o'chirib, qoidalar bazasini soddalashtiring
+     Asos:    PCI DSS 1.2.7
+[16] PAST    Umumiy       INVALID holatdagi paketlar alohida tashlab yuborilmaydi
+     Tavsiya: Zanjir boshiga '-m conntrack --ctstate INVALID -j DROP' qo'shing
+     Asos:    CIS Benchmark (Linux)
+------------------------------------------------------------------------------
+Jami: KRITIK=4, YUQORI=5, O'RTA=3, PAST=4  |  Xavfsizlik bali: 0/100

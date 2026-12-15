@@ -1,0 +1,45 @@
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-10-31 15:58 +05
+Nmap scan report for 203.0.113.1
+Host is up (0.000017s latency).
+
+PORT     STATE  SERVICE
+21/tcp   closed ftp
+22/tcp   open   ssh
+23/tcp   open   telnet
+80/tcp   closed http
+443/tcp  closed https
+445/tcp  closed microsoft-ds
+3306/tcp closed mysql
+3389/tcp closed ms-wbt-server
+8080/tcp open   http-proxy
+MAC Address: BE:4F:48:F8:4D:72 (Unknown)
+
+Nmap scan report for 172.16.20.10
+Host is up (0.000014s latency).
+
+PORT     STATE  SERVICE
+21/tcp   closed ftp
+22/tcp   open   ssh
+23/tcp   closed telnet
+80/tcp   open   http
+443/tcp  open   https
+445/tcp  closed microsoft-ds
+3306/tcp open   mysql
+3389/tcp closed ms-wbt-server
+8080/tcp closed http-proxy
+
+Nmap scan report for 192.168.10.20
+Host is up (0.000036s latency).
+
+PORT     STATE  SERVICE
+21/tcp   closed ftp
+22/tcp   closed ssh
+23/tcp   closed telnet
+80/tcp   closed http
+443/tcp  closed https
+445/tcp  open   microsoft-ds
+3306/tcp closed mysql
+3389/tcp open   ms-wbt-server
+8080/tcp closed http-proxy
+
+Nmap done: 3 IP addresses (3 hosts up) scanned in 0.16 seconds

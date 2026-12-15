@@ -1,0 +1,9 @@
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-10-31 15:58 +05
+Nmap scan report for 192.168.10.1
+Host is up (0.000029s latency).
+
+PORT   STATE SERVICE
+22/tcp open  ssh
+MAC Address: BA:18:6D:0A:EF:62 (Unknown)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.12 seconds
